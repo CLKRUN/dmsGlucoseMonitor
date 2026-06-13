@@ -1,0 +1,13 @@
+{
+  "id": "glucoseMonitor",
+  "name": "Glucose Monitor",
+  "description": "Blutzucker mit Trendpfeil aus Nightscout oder Dexcom Share",
+  "version": "1.0.0",
+  "author": "games@vfov.de",
+  "type": "widget",
+  "capabilities": ["dankbar-widget"],
+  "component": "./GlucoseWidget.qml",
+  "settings": "./GlucoseSettings.qml",
+  "icon": "water_drop",
+  "permissions": ["network", "settings_read", "settings_write"]
+}
