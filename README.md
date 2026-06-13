@@ -77,3 +77,7 @@ und „veraltet ab“ sind frei einstellbar. Schwellenwerte werden immer in **mg
   hier bewusst nicht verwendet.
 - Dieses Plugin dient der Anzeige und ist **kein Medizinprodukt** – triff keine
   Therapieentscheidungen allein auf Basis dieser Anzeige.
+
+## Lizenz
+
+[MIT](LICENSE) © 2026 CLKRUN
