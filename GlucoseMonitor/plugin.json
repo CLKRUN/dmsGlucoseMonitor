@@ -1,7 +1,7 @@
 {
   "id": "glucoseMonitor",
   "name": "Glucose Monitor",
-  "description": "Blutzucker mit Trendpfeil aus Nightscout oder Dexcom Share",
+  "description": "Blood glucose with trend arrow from Nightscout or Dexcom Share",
   "version": "1.0.0",
   "author": "games@vfov.de",
   "type": "widget",

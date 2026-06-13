@@ -1,83 +1,84 @@
 # Glucose Monitor – DankMaterialShell Plugin
 
-Ein Bar-Widget für [DankMaterialShell](https://danklinux.com/docs/dankmaterialshell/plugins-overview)
-(Dank Linux), das den aktuellen **Blutzuckerwert mit Trendpfeil** in der DankBar anzeigt.
+A bar widget for [DankMaterialShell](https://danklinux.com/docs/dankmaterialshell/plugins-overview)
+(Dank Linux) that shows your **current blood glucose value with a trend arrow** in the DankBar.
 
-Datenquellen:
+Data sources:
 
-- **Nightscout** – über die REST-API deiner eigenen Instanz
-- **Dexcom Share** – Echtzeitwerte direkt von Dexcom (Login mit Account-Daten)
+- **Nightscout** – via the REST API of your own instance
+- **Dexcom Share** – real-time values straight from Dexcom (login with your account)
 
-## Funktionen
+## Features
 
-- Aktueller Wert + Trendpfeil (↗ → ↘ usw.) als Material-Symbol
-- Farbliche Hervorhebung nach konfigurierbaren Schwellen
-  (Zielbereich / hoch-niedrig / dringend hoch-niedrig)
-- Delta zum vorherigen Wert (z. B. `+3`)
-- Einheit `mg/dL` oder `mmol/L` (automatisch aus Nightscout oder manuell)
-- Detail-Popup beim Klick: großer Wert, Alter des Werts, Quelle, Einheit, Fehler
-- Erkennung veralteter Werte (ausgegraut)
+- Current value + trend arrow (↗ → ↘ etc.) rendered as a Material symbol
+- Color-coded thresholds (in-range / high-low / urgent high-low), all configurable
+- Delta to the previous value (e.g. `+3`)
+- Unit `mg/dL` or `mmol/L` (auto-detected from Nightscout, or set manually)
+- Detail popout on click: large value, reading age, source, unit, errors
+- Stale-data detection (greyed out)
 
 ## Installation
 
-DankMaterialShell lädt Plugins aus `~/.config/DankMaterialShell/plugins/`.
+DankMaterialShell loads plugins from `~/.config/DankMaterialShell/plugins/`.
 
 ```bash
-# Variante A: kopieren
+# Option A: copy
 cp -r GlucoseMonitor ~/.config/DankMaterialShell/plugins/GlucoseMonitor
 
-# Variante B: Symlink (praktisch für Entwicklung / Live-Reload)
+# Option B: symlink (handy for development / live reload)
 ln -sf "$(pwd)/GlucoseMonitor" ~/.config/DankMaterialShell/plugins/GlucoseMonitor
 ```
 
-Danach in DankMaterialShell:
+Then, in DankMaterialShell:
 
-1. **Settings → Plugins → „Scan for Plugins“**
-2. *Glucose Monitor* aktivieren
-3. Widget zur DankBar-Anordnung hinzufügen
-4. Shell neu laden: `dms restart` (oder `dms ipc call plugins reload glucoseMonitor`)
+1. **Settings → Plugins → "Scan for Plugins"**
+2. Enable *Glucose Monitor*
+3. Add the widget to your DankBar layout
+4. Reload the shell: `dms restart`
 
-## Konfiguration
+> **Note:** `dms ipc call plugins reload` / "Scan" does **not** pick up changes to QML files
+> (the compiled component is cached). After editing any plugin file, run a full `dms restart`.
+
+## Configuration
 
 In **Settings → Plugins → Glucose Monitor**:
 
 ### Nightscout
-- **Server-URL** – z. B. `https://meine-instanz.example.com` (ohne abschließenden `/`)
-- **Access-Token** – aus Nightscout (*Admin Tools → Subjects*). Bei öffentlich lesbarer
-  Instanz kann das Feld leer bleiben.
+- **Server URL** – e.g. `https://my-instance.example.com` (no trailing `/`)
+- **Access token** – from Nightscout (*Admin Tools → Subjects*). Can be left empty for a
+  publicly readable instance.
 
 ### Dexcom Share
-- **Region** – `Außerhalb USA` (EU u. a.), `USA` oder `Japan`
-- **Benutzername / Passwort** – dein Dexcom-Account
+- **Region** – `Outside US` (EU and others), `US`, or `Japan`
+- **Username / password** – your Dexcom account
 
-> **Voraussetzung:** „Share“ muss in der Dexcom-App aktiviert sein (mindestens ein Follower
-> eingerichtet), sonst liefert die Schnittstelle keine Werte.
+> **Requirement:** "Share" must be enabled in the Dexcom app (at least one follower set up),
+> otherwise the API returns no values.
 >
-> **Sicherheitshinweis:** Das Passwort wird unverschlüsselt in der Plugin-Konfiguration
-> (`~/.config/DankMaterialShell/`) gespeichert, da DankMaterialShell keine Secret-Storage-API
-> bereitstellt.
+> **Security note:** The password is stored unencrypted in the plugin configuration
+> (`~/.config/DankMaterialShell/`), because DankMaterialShell does not provide a secret-storage API.
 
-### Anzeige & Schwellen
-Einheit, Delta-Anzeige, Zielbereich (niedrig/hoch), dringende Grenzwerte, Aktualisierungs­intervall
-und „veraltet ab“ sind frei einstellbar. Schwellenwerte werden immer in **mg/dL** angegeben
-(auch bei mmol/L-Anzeige).
+### Display & thresholds
+Unit, delta display, target range (low/high), urgent limits, refresh interval and the
+"stale after" threshold are all configurable. Threshold values are always entered in **mg/dL**
+(even when the display uses mmol/L).
 
-## Dateien
+## Files
 
-| Datei | Zweck |
-|-------|-------|
+| File | Purpose |
+|------|---------|
 | `plugin.json` | Manifest |
-| `GlucoseWidget.qml` | Haupt-Widget: Polling, Pills, Detail-Popout, Helfer |
-| `GlucoseSettings.qml` | Einstellungs-UI |
+| `GlucoseWidget.qml` | Main widget: polling, pills, detail popout, helpers |
+| `GlucoseSettings.qml` | Settings UI |
 
-## Hinweise
+## Notes
 
-- Die Dexcom-Share-Schnittstelle ist **inoffiziell** und kann sich seitens Dexcom ändern.
-- Die offizielle Dexcom-API (developer.dexcom.com) liefert nur verzögerte Werte und wird
-  hier bewusst nicht verwendet.
-- Dieses Plugin dient der Anzeige und ist **kein Medizinprodukt** – triff keine
-  Therapieentscheidungen allein auf Basis dieser Anzeige.
+- The Dexcom Share endpoint is **unofficial** and may change on Dexcom's side.
+- The official Dexcom API (developer.dexcom.com) only provides delayed values and is
+  intentionally not used here.
+- This plugin is for display only and is **not a medical device** – do not make
+  therapy decisions based on this display alone.
 
-## Lizenz
+## License
 
 [MIT](LICENSE) © 2026 CLKRUN
